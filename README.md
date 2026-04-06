@@ -254,6 +254,7 @@ Requires `AIMANAGER_EM` define and [EventManager](https://github.com/RolandKaech
 | `AIMANAGER_MLF` | MapLoaderFramework | Deregister agents on chapter change |
 | `AIMANAGER_EM` | EventManager | Fire `ai.*` events |
 | `EVENTMANAGER_AIM` | EventManager | EventManager re-broadcasts AI events |
+| `SPAWNMANAGER_AIM` | SpawnManager | Register/deregister spawned objects as AI agents via SpawnManager |
 | `ODIN_INSPECTOR` | Odin Inspector (Asset Store) | `SerializedMonoBehaviour`; `[ReadOnly]` on runtime fields |
 
 
