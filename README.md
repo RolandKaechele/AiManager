@@ -212,7 +212,7 @@ JSON and Inspector entries are merged by `id`. JSON entries with a matching id o
 Attach `CutsceneManagerBridge` to the same GameObject as AiManager.
 Requires `AIMANAGER_CSM` define and [CutsceneManager](https://github.com/RolandKaechele/CutsceneManager).
 
-Freezes all agents on `OnCutsceneStarted`; unfreezes on `OnCutsceneCompleted`, `OnCutsceneAborted`, or `OnCutsceneSkipped`.
+Freezes all agents on `OnSequenceStarted`; unfreezes on `OnSequenceCompleted` or `OnSequenceSkipped`.
 
 ### StateManager (`AIMANAGER_STM`)
 
