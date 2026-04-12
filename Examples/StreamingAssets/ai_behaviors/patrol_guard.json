@@ -1,0 +1,17 @@
+﻿{
+    "behaviors":  [
+                      {
+                          "id":  "patrol_guard",
+                          "displayName":  "Patrol Guard",
+                          "detectionRadius":  10.0,
+                          "visionAngle":  60.0,
+                          "chaseRadius":  20.0,
+                          "patrolSpeed":  2.0,
+                          "chaseSpeed":  5.0,
+                          "attackRange":  1.5,
+                          "waypointWaitTime":  1.5,
+                          "suspicionCooldown":  4.0,
+                          "isBoss":  false
+                      }
+                  ]
+}

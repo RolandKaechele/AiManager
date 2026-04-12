@@ -1,0 +1,17 @@
+﻿{
+    "behaviors":  [
+                      {
+                          "id":  "boss_standard",
+                          "displayName":  "Boss (Standard)",
+                          "detectionRadius":  25.0,
+                          "visionAngle":  90.0,
+                          "chaseRadius":  40.0,
+                          "patrolSpeed":  1.5,
+                          "chaseSpeed":  4.0,
+                          "attackRange":  3.0,
+                          "waypointWaitTime":  0.0,
+                          "suspicionCooldown":  0.5,
+                          "isBoss":  true
+                      }
+                  ]
+}

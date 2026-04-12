@@ -1,0 +1,17 @@
+﻿{
+    "behaviors":  [
+                      {
+                          "id":  "swarm_unit",
+                          "displayName":  "Swarm Unit",
+                          "detectionRadius":  15.0,
+                          "visionAngle":  180.0,
+                          "chaseRadius":  30.0,
+                          "patrolSpeed":  3.0,
+                          "chaseSpeed":  7.0,
+                          "attackRange":  1.0,
+                          "waypointWaitTime":  0.0,
+                          "suspicionCooldown":  1.0,
+                          "isBoss":  false
+                      }
+                  ]
+}

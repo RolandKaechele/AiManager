@@ -18,8 +18,7 @@ namespace AiManager.Editor
     /// </summary>
     public class AiJsonEditorWindow : EditorWindow
     {
-        private const string JsonFolderName   = "ai_behaviors";
-        private const string JsonSaveFileName = "ai_behaviors.json";
+        private const string JsonFolderName = "ai_behaviors";
 
         private AiBehaviorEditorBridge   _bridge;
         private UnityEditor.Editor       _bridgeEditor;
@@ -88,7 +87,6 @@ namespace AiManager.Editor
                 else
                 {
                     Directory.CreateDirectory(folderPath);
-                    File.WriteAllText(Path.Combine(folderPath, JsonSaveFileName), JsonUtility.ToJson(new AiBehaviorEditorWrapper(), true));
                     AssetDatabase.Refresh();
                 }
                 _bridge.behaviors = list;
@@ -105,11 +103,16 @@ namespace AiManager.Editor
             {
                 string folderPath = Path.Combine(Application.streamingAssetsPath, JsonFolderName);
                 if (!Directory.Exists(folderPath)) Directory.CreateDirectory(folderPath);
-                var w = new AiBehaviorEditorWrapper { behaviors = _bridge.behaviors.ToArray() };
-                var path = Path.Combine(folderPath, JsonSaveFileName);
-                File.WriteAllText(path, JsonUtility.ToJson(w, true));
+                int saved = 0;
+                foreach (var entry in _bridge.behaviors)
+                {
+                    if (string.IsNullOrEmpty(entry.id)) continue;
+                    var w = new AiBehaviorEditorWrapper { behaviors = new[] { entry } };
+                    File.WriteAllText(Path.Combine(folderPath, $"{entry.id}.json"), JsonUtility.ToJson(w, true));
+                    saved++;
+                }
                 AssetDatabase.Refresh();
-                _status = $"Saved {_bridge.behaviors.Count} AI behaviors to {JsonFolderName}/{JsonSaveFileName}.";
+                _status = $"Saved {saved} AI behavior file(s) to {JsonFolderName}/";
                 _statusError = false;
             }
             catch (Exception e) { _status = $"Save error: {e.Message}"; _statusError = true; }

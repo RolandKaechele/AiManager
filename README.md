@@ -151,7 +151,7 @@ ai.OnAiFrozenChanged   += frozen => Debug.Log(frozen ? "AI frozen" : "AI resumed
 Enable `loadFromJson` and place one or more `.json` files in `StreamingAssets/ai_behaviors/`.
 All `*.json` files in the folder are loaded and merged by `id` at startup.
 
-**Example:** `StreamingAssets/ai_behaviors/main.json`
+**Example:** `StreamingAssets/ai_behaviors/patrol_guard.json` *(one file per behavior, named by `id`)*
 
 ```json
 {
@@ -267,9 +267,9 @@ Open via **JSON Editors → AI Manager** in the Unity menu bar, or via the **Ope
 
 | Action | Result |
 | ------ | ------ |
-| **Load** | Reads `StreamingAssets/ai_behaviors.json`; creates the file if missing |
+| **Load** | Reads all `*.json` from `StreamingAssets/ai_behaviors/`; creates the folder if missing |
 | **Edit** | Add / remove / reorder entries using the Inspector list |
-| **Save** | Writes back to `StreamingAssets/ai_behaviors.json` and calls `AssetDatabase.Refresh()` |
+| **Save** | Writes each entry as `<id>.json` to `StreamingAssets/ai_behaviors/`; entries without an `id` are skipped. Calls `AssetDatabase.Refresh()` |
 
 With **ODIN_INSPECTOR** active, the list uses Odin's enhanced drawer (drag-to-sort, collapsible entries).
 
