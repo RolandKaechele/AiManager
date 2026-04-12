@@ -16,6 +16,9 @@ namespace AiManager.Editor
         {
             DrawDefaultInspector();
 
+            EditorGUILayout.Space(4);
+            if (GUILayout.Button("Open JSON Editor")) AiJsonEditorWindow.ShowWindow();
+
             EditorGUILayout.Space(6);
 
             var loadFromJsonProp = serializedObject.FindProperty("loadFromJson");

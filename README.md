@@ -258,6 +258,19 @@ Requires `AIMANAGER_EM` define and [EventManager](https://github.com/RolandKaech
 | `ODIN_INSPECTOR` | Odin Inspector (Asset Store) | `SerializedMonoBehaviour`; `[ReadOnly]` on runtime fields |
 
 
+## Editor Tools
+
+Open via **JSON Editors → AI Manager** in the Unity menu bar, or via the **Open JSON Editor** button in the AiManager Inspector.
+
+| Action | Result |
+| ------ | ------ |
+| **Load** | Reads `StreamingAssets/ai_behaviors.json`; creates the file if missing |
+| **Edit** | Add / remove / reorder entries using the Inspector list |
+| **Save** | Writes back to `StreamingAssets/ai_behaviors.json` and calls `AssetDatabase.Refresh()` |
+
+With **ODIN_INSPECTOR** active, the list uses Odin's enhanced drawer (drag-to-sort, collapsible entries).
+
+
 ## Dependencies
 
 | Dependency | Required | Notes |
