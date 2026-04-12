@@ -13,7 +13,7 @@ Manages alert levels, registers AI agents, tracks boss phases, provides vision-c
 - **Boss phase tracking** — register a boss with total phases; advance and query phase at runtime
 - **Vision-cone utilities** — static `IsInVisionCone()` and `IsWithinRadius()` helpers
 - **Behavior definitions** — JSON-loadable `AiBehaviorDefinition` configs (radii, speeds, angles)
-- **JSON / Modding** — load and merge behavior definitions from `StreamingAssets/ai_behaviors.json`
+- **JSON / Modding** — load and merge behavior definitions from `StreamingAssets/ai_behaviors/`
 - **CutsceneManager integration** — auto-freeze agents on cutscene start/end (activated via `AIMANAGER_CSM`)
 - **StateManager integration** — auto-freeze during Cutscene/Dialogue/Paused states (activated via `AIMANAGER_STM`)
 - **MapLoaderFramework integration** — deregister all agents on chapter change (activated via `AIMANAGER_MLF`)
@@ -65,8 +65,8 @@ npm install
 | ----- | ------- | ----------- |
 | `initialAlertLevel` | `Quiet` | Alert level set on Awake |
 | `behaviors` | *(empty)* | Built-in behavior definitions |
-| `loadFromJson` | `false` | Merge from `StreamingAssets/ai_behaviors.json` on Awake |
-| `jsonPath` | `"ai_behaviors.json"` | Path relative to `StreamingAssets/` |
+| `loadFromJson` | `false` | Merge from `StreamingAssets/ai_behaviors/` on Awake |
+| `jsonPath` | `"ai_behaviors/"` | Folder relative to `StreamingAssets/` containing `.json` files to merge. Falls back to single-file mode if the value points to an existing file. |
 | `verboseLogging` | `false` | Log all transitions to the Console |
 
 ### 2. Alert level management
@@ -148,7 +148,10 @@ ai.OnAiFrozenChanged   += frozen => Debug.Log(frozen ? "AI frozen" : "AI resumed
 
 ## JSON / Modding
 
-Enable `loadFromJson` and place `ai_behaviors.json` in `StreamingAssets/`:
+Enable `loadFromJson` and place one or more `.json` files in `StreamingAssets/ai_behaviors/`.
+All `*.json` files in the folder are loaded and merged by `id` at startup.
+
+**Example:** `StreamingAssets/ai_behaviors/main.json`
 
 ```json
 {

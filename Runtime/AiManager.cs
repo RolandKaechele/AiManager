@@ -58,8 +58,8 @@ namespace AiManager.Runtime
         [Tooltip("When enabled, merge behavior definitions from a JSON file in StreamingAssets/ at startup.")]
         [SerializeField] private bool loadFromJson = false;
 
-        [Tooltip("Path relative to StreamingAssets/ (e.g. 'ai_behaviors.json').")]
-        [SerializeField] private string jsonPath = "ai_behaviors.json";
+        [Tooltip("Path relative to StreamingAssets/ (e.g. 'ai_behaviors/' or 'ai_behaviors.json').")]
+        [SerializeField] private string jsonPath = "ai_behaviors/";
 
         [Header("Debug")]
         [Tooltip("Log all state transitions and registrations to the Unity Console.")]
@@ -342,12 +342,24 @@ namespace AiManager.Runtime
 
         private void LoadJson()
         {
-            string path = Path.Combine(Application.streamingAssetsPath, jsonPath);
-            if (!File.Exists(path))
+            string fullPath = Path.Combine(Application.streamingAssetsPath, jsonPath);
+            if (Directory.Exists(fullPath))
             {
-                Debug.LogWarning($"[AiManager] JSON not found: {path}");
-                return;
+                foreach (var file in Directory.GetFiles(fullPath, "*.json", SearchOption.TopDirectoryOnly))
+                    MergeAiBehaviorsFromFile(file);
             }
+            else if (File.Exists(fullPath))
+            {
+                MergeAiBehaviorsFromFile(fullPath);
+            }
+            else
+            {
+                Debug.LogWarning($"[AiManager] JSON not found: {fullPath}");
+            }
+        }
+
+        private void MergeAiBehaviorsFromFile(string path)
+        {
             try
             {
                 var manifest = JsonUtility.FromJson<AiBehaviorManifestJson>(File.ReadAllText(path));
@@ -357,11 +369,11 @@ namespace AiManager.Runtime
                     if (b == null || string.IsNullOrEmpty(b.id)) continue;
                     _behaviorIndex[b.id] = b;
                 }
-                Debug.Log($"[AiManager] Behavior definitions merged from {path}.");
+                Debug.Log($"[AiManager] Merged from {path}.");
             }
             catch (Exception ex)
             {
-                Debug.LogError($"[AiManager] Failed to parse {jsonPath}: {ex.Message}");
+                Debug.LogError($"[AiManager] Failed to load JSON: {ex.Message}");
             }
         }
     }
