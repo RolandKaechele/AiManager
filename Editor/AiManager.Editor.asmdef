@@ -2,7 +2,8 @@
     "name": "AiManager.Editor",
     "rootNamespace": "AiManager.Editor",
     "references": [
-        "AiManager.Runtime"
+        "AiManager.Runtime",
+        "UnityEngine.UI"
     ],
     "includePlatforms": [
         "Editor"
